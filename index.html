@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rima y Ron Licorera 24 Horas | Felices Fiestas • Ibagué</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme immediately before first paint (Dark Christmas Red is default)
+        (function () {
+            try {
+                const saved = localStorage.getItem('rima_ron_theme');
+                if (saved === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        festive: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        goldLight: '#F6D36B',
+                        goldMain: '#D4AF37',
+                        goldDark: '#9E7116',
+                        crimsonDeep: '#2B0509',
+                        crimsonMid: '#3B070C',
+                        crimsonCard: '#5C0610',
+                        wppGreen: '#25D366',
+                    },
+                    boxShadow: {
+                        goldBtn: '0 8px 24px rgba(212, 175, 55, 0.42)',
+                        wppBtn: '0 10px 26px rgba(37, 211, 102, 0.45)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Base Theme Backgrounds */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top center, #520911 0%, #3B070C 52%, #2B0509 100%);
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+        html:not(.dark) body {
+            background: radial-gradient(circle at top center, #FFF9F5 0%, #F8E5E7 55%, #EED3D6 100%);
+        }
+
+        /* Main Surface Cards */
+        .festive-panel {
+            background: linear-gradient(180deg, #6E0A15 0%, #3B070C 60%, #2B0509 100%);
+        }
+        html:not(.dark) .festive-panel {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F4 100%);
+        }
+
+        /* Metallic Gold Buttons with White Text */
+        .btn-gold {
+            background: linear-gradient(135deg, #E8C558 0%, #D4AF37 50%, #9E7116 100%);
+            color: #FFFFFF;
+            text-shadow: 0 1px 2px rgba(45, 25, 0, 0.5);
+            transition: all 0.22s ease;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #F2D26D 0%, #DFBA42 50%, #B3821E 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px rgba(212, 175, 55, 0.48);
+        }
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        /* Official Round Green WhatsApp Button */
+        .btn-wpp-round {
+            background: radial-gradient(circle at 30% 30%, #38E878 0%, #25D366 60%, #1AA84E 100%);
+            transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-wpp-round:hover {
+            transform: translateY(-2px) scale(1.06);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+        }
+        .btn-wpp-round:active {
+            transform: scale(0.95);
+        }
+
+        /* Preloader Wheel Spin Animation */
+        @keyframes spinWheel {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .wheel-spin {
+            animation: spinWheel 2s linear infinite;
+        }
+
+        /* Preloader Golden Halo Pulse */
+        @keyframes haloPulse {
+            0%, 100% { box-shadow: 0 0 28px rgba(246, 211, 107, 0.55), 0 0 60px rgba(212, 175, 55, 0.28); }
+            50% { box-shadow: 0 0 44px rgba(246, 211, 107, 0.88), 0 0 90px rgba(212, 175, 55, 0.48); }
+        }
+        .preloader-halo {
+            animation: haloPulse 1.7s ease-in-out infinite;
+        }
+
+        /* Festive Twinkling Lights */
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.82); }
+        }
+        .light-bulb {
+            animation: twinkle 2.1s infinite ease-in-out;
+        }
+        .light-bulb:nth-child(2n) { animation-delay: 0.5s; }
+        .light-bulb:nth-child(3n) { animation-delay: 1s; }
+        .light-bulb:nth-child(4n) { animation-delay: 1.5s; }
+
+        /* 3D Page-Flip Cover for Desktop Catalog */
+        .book-stage {
+            perspective: 1800px;
+            transform-style: preserve-3d;
+        }
+        .book-cover-leaf {
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: transform 1.4s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.4s ease 1.05s;
+            box-shadow: -12px 0 36px rgba(0, 0, 0, 0.6), inset 16px 0 30px rgba(0, 0, 0, 0.45);
+        }
+        .book-cover-leaf.page-turned {
+            transform: rotateY(-176deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .book-inner-shadow {
+            opacity: 0.68;
+            transition: opacity 1.3s ease;
+        }
+        .book-inner-shadow.revealed {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Smooth Modal Entrance */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.24s ease-out forwards;
+        }
+
+        /* Clean Scrollbars */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .catalog-scroll::-webkit-scrollbar { width: 6px; }
+        .catalog-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.14); }
+        .catalog-scroll::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.48); border-radius: 9999px; }
+        .catalog-scroll::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.8); }
+    </style>
+</head>
+<body class="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden flex flex-col items-center justify-center text-[#2A060A] dark:text-white relative overflow-x-hidden sm:py-6 sm:px-4 lg:p-0">
+
+    <!-- ===================================================================== -->
+    <!-- 1. FULLSCREEN DARK CRIMSON CHRISTMAS PRELOADER                        -->
+    <!-- ===================================================================== -->
+    <div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center transition-all duration-700 ease-out" style="background: radial-gradient(circle at center, #52060E 0%, #3B070C 55%, #2B0509 100%);">
+        <div class="relative flex items-center justify-center mb-6">
+            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-[#9E7116] via-[#FFE082] to-[#D4AF37] preloader-halo">
+                <div class="w-full h-full rounded-full bg-[#120103] overflow-hidden flex items-center justify-center wheel-spin">
+                    <img
+                        src="logo.png"
+                        alt="Rima y Ron Licorera 24 Horas"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <!-- Clean Golden SVG Monogram Fallback -->
+                    <svg class="hidden w-full h-full p-4" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="54" fill="#180205" stroke="#D4AF37" stroke-width="2.5"/>
+                        <path d="M40 33L49 43L60 28L71 43L80 33L75 49H45L40 33Z" fill="#F6D36B"/>
+                        <text x="60" y="75" text-anchor="middle" fill="#F6D36B" font-size="26" font-weight="800" font-family="Playfair Display, serif">RR</text>
+                        <text x="60" y="95" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" letter-spacing="2" font-family="Poppins, sans-serif">24 HORAS</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-[#FFE49E] animate-pulse">
+            Cargando Rima y Ron...
+        </p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. FULLSCREEN PARALLAX SNOWFALL CANVAS                                -->
+    <!-- ===================================================================== -->
+    <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- 3. RESPONSIVE APP CONTAINER (100% HEIGHT DOCKED ON DESKTOP)           -->
+    <!-- ===================================================================== -->
+    <div class="w-full sm:max-w-[520px] lg:max-w-none lg:w-full lg:h-full flex flex-col lg:flex-row lg:items-stretch relative z-10">
+
+        <!-- ================================================================= -->
+        <!-- LEFT PANEL (Link-in-bio Card on Mobile / Docked Flush on Desktop) -->
+        <!-- ================================================================= -->
+        <section class="w-full lg:w-[400px] xl:w-[440px] lg:shrink-0 lg:h-full min-h-screen sm:min-h-0 festive-panel flex flex-col justify-between sm:rounded-3xl lg:rounded-none sm:border-2 lg:border-0 lg:border-r-2 sm:border-[#D4AF37]/55 lg:border-[#D4AF37]/45 shadow-2xl lg:shadow-none overflow-hidden transition-all duration-300">
+
+            <!-- Subtle Festive Lights Bar -->
+            <div class="w-full bg-gradient-to-r from-[#2B0509] via-[#590811] to-[#2B0509] py-2 px-3 flex items-center justify-center border-b border-[#D4AF37]/40 shrink-0">
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <span class="light-bulb w-2 h-2 rounded-full bg-[#FFE082] shadow-[0_0_8px_#FFE082]"></span>
+                    <span class="light-bulb w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#FFFFFF]"></span>
+                    <span class="text-[10.5px] sm:text-[11px] font-semibold tracking-wider uppercase text-[#FFF3D6] whitespace-nowrap">
+                        FELICES FIESTAS • DOMICILIOS 24 HORAS
+                    </span>
+                    <span class="light-bulb w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#FFFFFF]"></span>
+                    <span class="light-bulb w-2 h-2 rounded-full bg-[#FFE082] shadow-[0_0_8px_#FFE082]"></span>
+                </div>
+            </div>
+
+            <!-- Scrollable Middle Body on Short Screens -->
+            <div class="flex-1 flex flex-col justify-center overflow-y-auto no-scrollbar">
+
+                <!-- 6. HEADER CONTROLS (ALWAYS VISIBLE ON PC, TABLET & MOBILE) -->
+                <header class="px-4 sm:px-5 pt-3.5 pb-2 flex items-center justify-between gap-2 relative z-30">
+                    <!-- Circular Logo -->
+                    <a href="#" onclick="resetToHome(event)" aria-label="Rima y Ron Licorera 24 Horas" class="shrink-0 group">
+                        <div class="w-[60px] h-[60px] sm:w-[66px] sm:h-[66px] rounded-full p-[2.5px] bg-gradient-to-tr from-[#9E7116] via-[#FFE082] to-[#D4AF37] shadow-lg transition-transform duration-200 group-hover:scale-105">
+                            <div class="w-full h-full rounded-full bg-[#120103] overflow-hidden flex items-center justify-center">
+                                <img
+                                    src="logo.png"
+                                    alt="Logo Rima y Ron"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                >
+                                <!-- Clean Golden SVG Monogram Fallback -->
+                                <svg class="hidden w-full h-full p-2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="60" cy="60" r="54" fill="#180205" stroke="#D4AF37" stroke-width="2.5"/>
+                                    <path d="M40 33L49 43L60 28L71 43L80 33L75 49H45L40 33Z" fill="#F6D36B"/>
+                                    <text x="60" y="75" text-anchor="middle" fill="#F6D36B" font-size="26" font-weight="800" font-family="Playfair Display, serif">RR</text>
+                                    <text x="60" y="95" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" letter-spacing="2" font-family="Poppins, sans-serif">24H</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Right Header Controls: Theme Toggle, Snow Toggle, Abierto Pill, Pedir Button -->
+                    <div class="flex items-center gap-2 shrink-0 relative z-30 flex-wrap justify-end">
+                        <button
+                            id="themeToggleBtn"
+                            type="button"
+                            onclick="toggleTheme()"
+                            title="Cambiar tema (Navidad Rojo / Claro)"
+                            aria-label="Cambiar tema"
+                            class="w-8 h-8 rounded-full flex items-center justify-center bg-[#3B070C]/90 text-[#FFE082] border border-[#D4AF37]/55 hover:bg-[#590A13] shadow-sm transition active:scale-95 text-xs shrink-0"
+                        >
+                            <span id="themeIcon" class="leading-none">☀️</span>
+                        </button>
+
+                        <button
+                            id="snowToggleBtn"
+                            type="button"
+                            onclick="toggleSnow()"
+                            title="Pausar o activar nieve"
+                            aria-label="Alternar nieve"
+                            class="w-8 h-8 rounded-full flex items-center justify-center bg-[#3B070C]/90 text-[#FFE082] border border-[#D4AF37]/55 hover:bg-[#590A13] shadow-sm transition active:scale-95 text-xs leading-none shrink-0"
+                        >
+                            ❄️
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="openModal('modal-horarios')"
+                            class="bg-[#0B3B24] px-2.5 py-1.5 rounded-full border border-[#34D399]/50 flex items-center gap-1.5 text-[11px] font-bold text-white shadow-sm hover:bg-[#0F4D2F] transition active:scale-95 shrink-0"
+                        >
+                            <span class="relative flex items-center justify-center w-3 h-3 rounded-full border-[1.5px] border-[#34D399]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse"></span>
+                            </span>
+                            <span>Abierto</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="handleCatalogAction()"
+                            class="btn-gold font-bold text-[11.5px] px-3.5 py-1.5 rounded-full shadow-sm shrink-0"
+                        >
+                            Pedir
+                        </button>
+                    </div>
+                </header>
+
+                <!-- 7. LEFT PANEL CONTENT (NO DUPLICATES) -->
+                <main class="px-5 pt-1 pb-3 text-center">
+                    <h1 class="text-[32px] sm:text-[35px] font-extrabold text-[#2A060A] dark:text-white tracking-tight leading-none mb-1">
+                        Bienvenidos
+                    </h1>
+                    <p class="text-[11.5px] font-semibold uppercase tracking-[0.2em] text-[#8B0D1B] dark:text-[#F6D36B] mb-2.5">
+                        FELICES FIESTAS • IBAGUÉ
+                    </p>
+
+                    <!-- Gold Ornamental Divider -->
+                    <div class="flex items-center justify-center gap-3 mb-3">
+                        <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-[#D4AF37]"></span>
+                        <span class="text-[#8B0D1B] dark:text-[#F6D36B] text-xs">✦</span>
+                        <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-[#D4AF37]"></span>
+                    </div>
+
+                    <!-- Clean 2x2 Grid of Service Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left mb-3">
+                        <div class="p-2.5 rounded-2xl bg-[#FFF6F6] dark:bg-[#3B070C]/80 border border-[#E8C5C8] dark:border-[#D4AF37]/30 flex items-start gap-2.5 shadow-xs">
+                            <div class="w-8 h-8 rounded-xl bg-[#6E0A15] dark:bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-base shrink-0">
+                                🥃
+                            </div>
+                            <div>
+                                <h2 class="text-[11px] font-bold text-[#2A060A] dark:text-[#FFE7A3] leading-snug">
+                                    Licores Nacionales e Importados
+                                </h2>
+                                <p class="text-[10px] text-[#5C2328] dark:text-white/80 leading-tight mt-0.5">
+                                    Whisky, Ron, Aguardiente y Tequila
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-2xl bg-[#FFF6F6] dark:bg-[#3B070C]/80 border border-[#E8C5C8] dark:border-[#D4AF37]/30 flex items-start gap-2.5 shadow-xs">
+                            <div class="w-8 h-8 rounded-xl bg-[#6E0A15] dark:bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-base shrink-0">
+                                🥂
+                            </div>
+                            <div>
+                                <h2 class="text-[11px] font-bold text-[#2A060A] dark:text-[#FFE7A3] leading-snug">
+                                    Vinos, Champagne y Espumosos
+                                </h2>
+                                <p class="text-[10px] text-[#5C2328] dark:text-white/80 leading-tight mt-0.5">
+                                    Ideales para brindar en fiestas
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-2xl bg-[#FFF6F6] dark:bg-[#3B070C]/80 border border-[#E8C5C8] dark:border-[#D4AF37]/30 flex items-start gap-2.5 shadow-xs">
+                            <div class="w-8 h-8 rounded-xl bg-[#6E0A15] dark:bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-base shrink-0">
+                                🍫
+                            </div>
+                            <div>
+                                <h2 class="text-[11px] font-bold text-[#2A060A] dark:text-[#FFE7A3] leading-snug">
+                                    Snacks, Pasabocas y Cigarrillos
+                                </h2>
+                                <p class="text-[10px] text-[#5C2328] dark:text-white/80 leading-tight mt-0.5">
+                                    Todo para tu reunión
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-2xl bg-[#FFF6F6] dark:bg-[#3B070C]/80 border border-[#E8C5C8] dark:border-[#D4AF37]/30 flex items-start gap-2.5 shadow-xs">
+                            <div class="w-8 h-8 rounded-xl bg-[#6E0A15] dark:bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-base shrink-0">
+                                🛵
+                            </div>
+                            <div>
+                                <h2 class="text-[11px] font-bold text-[#2A060A] dark:text-[#FFE7A3] leading-snug">
+                                    Domicilios en Todo Ibagué 24/7
+                                </h2>
+                                <p class="text-[10px] text-[#5C2328] dark:text-white/80 leading-tight mt-0.5">
+                                    Entrega rápida a tu puerta
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SINGLE Clean Centered Hotline Pill -->
+                    <div class="mb-2.5 flex justify-center">
+                        <a
+                            href="https://wa.me/573105051410?text=Hola%20Rima%20y%20Ron,%20quiero%20hacer%20un%20pedido"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF1F2] dark:bg-[#2B0509]/85 border border-[#E5BDC1] dark:border-[#D4AF37]/35 text-xs font-bold text-[#8B0D1B] dark:text-[#FFE082] hover:border-[#D4AF37] transition"
+                        >
+                            <span>📞</span>
+                            <span>Línea directa: 310 505 1410</span>
+                        </a>
+                    </div>
+
+                    <!-- Delivery Badge -->
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF6F6] dark:bg-[#3B070C]/90 border border-[#E5BDC1] dark:border-[#D4AF37]/30 text-[11.5px] font-bold text-[#2A060A] dark:text-[#FFF3D6] mb-3">
+                        <span>🛵</span>
+                        <span>A domicilio • 24 Horas</span>
+                    </div>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col items-center gap-3">
+                        <button
+                            type="button"
+                            onclick="handleCatalogAction()"
+                            class="w-full btn-gold font-bold text-[16px] sm:text-[17px] py-3 px-6 rounded-xl shadow-goldBtn flex items-center justify-center gap-2"
+                        >
+                            <span>Catálogo de Bebidas</span>
+                        </button>
+
+                        <!-- Round GREEN WhatsApp Logo Button -->
+                        <a
+                            href="https://wa.me/573105051410?text=Hola%20Rima%20y%20Ron,%20quiero%20hacer%20un%20pedido"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Escribir por WhatsApp al 310 505 1410"
+                            class="group flex flex-col items-center"
+                        >
+                            <div class="w-14 h-14 rounded-full btn-wpp-round shadow-wppBtn flex items-center justify-center border-2 border-white/85">
+                                <svg class="w-7 h-7 text-white fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                                </svg>
+                            </div>
+                            <span class="mt-1 text-xs font-bold text-[#2A060A] dark:text-[#FFE49E] group-hover:underline">
+                                310 505 1410
+                            </span>
+                        </a>
+                    </div>
+                </main>
+            </div>
+
+            <!-- Footer: Social Icons & Utility Links -->
+            <footer class="pt-2.5 bg-[#FFF5F5] dark:bg-[#2B0509]/90 border-t border-[#E8C5C8] dark:border-[#D4AF37]/25 shrink-0">
+                <div class="flex items-center justify-center gap-7 mb-2">
+                    <a href="https://wa.me/573105051410?text=Hola%20Rima%20y%20Ron,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="text-[#5C151D] dark:text-[#FFE49E] hover:text-[#25D366] transition-colors p-1">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+                            <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[#5C151D] dark:text-[#FFE49E] hover:text-[#8B0D1B] dark:hover:text-white transition-colors p-1">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-[#5C151D] dark:text-[#FFE49E] hover:text-[#8B0D1B] dark:hover:text-white transition-colors p-1">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9.5"></circle>
+                            <path d="M14.5 8h-1.8a2.2 2.2 0 0 0 -2.2 2.2v1.8h-1.5v2.5h1.5v6.5h2.7v-6.5h2l.4 -2.5h-2.4v-1.4c0 -.5 .3 -.8 .8 -.8h1.5v-1.8z"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="w-full text-center text-[12px] font-medium text-[#2A060A] dark:text-white/90">
+                    <button type="button" onclick="openModal('modal-horarios')" class="w-full py-2 px-4 border-t border-[#E8C5C8] dark:border-[#D4AF37]/20 hover:bg-[#FCE8EA] dark:hover:bg-white/10 transition-colors">
+                        Tipos de servicio y horarios
+                    </button>
+                    <button type="button" onclick="openModal('modal-reportar')" class="w-full py-2 px-4 border-t border-[#E8C5C8] dark:border-[#D4AF37]/20 hover:bg-[#FCE8EA] dark:hover:bg-white/10 transition-colors">
+                        Reportar algo
+                    </button>
+                </div>
+            </footer>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. RIGHT PANEL (DESKTOP >=1024px): CATALOG + 3D PAGE-FLIP COVER   -->
+        <!-- ================================================================= -->
+        <aside class="hidden lg:flex flex-1 lg:h-full relative overflow-hidden book-stage">
+
+            <!-- BENEATH: Live Interactive Catalog -->
+            <div class="w-full h-full flex flex-col justify-between festive-panel relative overflow-hidden">
+                <!-- Inner Spine Shadow while cover is closed -->
+                <div id="bookInnerShadow" class="book-inner-shadow absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent z-20 pointer-events-none"></div>
+
+                <!-- Fixed Catalog Header -->
+                <div class="px-7 py-4 border-b border-[#D4AF37]/30 bg-gradient-to-r from-[#2B0509] via-[#590811] to-[#2B0509] text-white flex items-center justify-between gap-4 shrink-0">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFE082] mb-0.5">
+                            🎄 FELICES FIESTAS • LICORERA 24 HORAS
+                        </p>
+                        <h2 class="text-xl xl:text-2xl font-extrabold tracking-tight text-white">
+                            Carta de Bebidas
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-3 shrink-0">
+                        <button
+                            type="button"
+                            onclick="closeBookCover()"
+                            class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/50 border border-[#D4AF37]/45 text-xs font-bold text-[#FFE082] flex items-center gap-1.5 transition active:scale-95"
+                        >
+                            <span>📖</span>
+                            <span>Ver Portada</span>
+                        </button>
+                        <div class="text-right bg-black/25 px-3.5 py-1.5 rounded-xl border border-[#D4AF37]/35">
+                            <p class="text-[10px] text-[#FFE49E] uppercase tracking-wider font-semibold">Domicilio Ibagué</p>
+                            <p class="text-xs font-extrabold text-white">🛵 25 - 40 min</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fixed Search & Category Filters -->
+                <div class="px-7 py-3 bg-[#FFF8F8] dark:bg-[#3B070C]/95 border-b border-[#E8C5C8] dark:border-[#D4AF37]/25 shrink-0">
+                    <div class="relative mb-2.5">
+                        <input
+                            type="text"
+                            id="desktopSearchInput"
+                            onkeyup="syncSearch('desktop')"
+                            placeholder="Buscar whisky, ron, aguardiente, vino, cerveza, snacks..."
+                            class="w-full pl-10 pr-4 py-2 text-sm bg-white dark:bg-[#2B0509] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-white/45 border border-[#E2B8BC] dark:border-[#D4AF37]/35 rounded-xl focus:outline-none focus:border-[#D4AF37]"
+                        >
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm opacity-75">🔍</span>
+                    </div>
+
+                    <div class="flex gap-1.5 flex-wrap" id="desktopCategoryTabs">
+                        <button type="button" onclick="setCategory('Todos')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold btn-gold whitespace-nowrap">Todos</button>
+                        <button type="button" onclick="setCategory('Felices Fiestas')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">🎄 Felices Fiestas</button>
+                        <button type="button" onclick="setCategory('Whisky & Ron')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Whisky & Ron</button>
+                        <button type="button" onclick="setCategory('Aguardiente')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Aguardiente</button>
+                        <button type="button" onclick="setCategory('Vinos & Champagne')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Vinos & Champagne</button>
+                        <button type="button" onclick="setCategory('Cervezas')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Cervezas</button>
+                        <button type="button" onclick="setCategory('Snacks')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Snacks</button>
+                    </div>
+                </div>
+
+                <!-- ONLY THIS PRODUCT GRID SCROLLS -->
+                <div id="desktopCatalogGrid" class="flex-1 min-h-0 overflow-y-auto catalog-scroll p-6 grid grid-cols-2 xl:grid-cols-3 gap-3.5 bg-white/95 dark:bg-[#3B070C]/85 content-start"></div>
+
+                <!-- Fixed Bottom Cart Summary Bar -->
+                <div class="px-7 py-3.5 border-t border-[#E8C5C8] dark:border-[#D4AF37]/35 bg-[#FFF5F5] dark:bg-[#2B0509] flex items-center justify-between gap-4 shrink-0">
+                    <div>
+                        <p class="text-xs font-medium text-[#5C151D] dark:text-white/80">
+                            Pedido estimado (<span id="desktopCartCount" class="font-bold text-[#2A060A] dark:text-white">0</span> productos):
+                        </p>
+                        <p id="desktopCartTotal" class="text-xl font-extrabold text-[#8B0D1B] dark:text-[#FFE082]">$0</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="clearCart()" id="desktopClearBtn" class="hidden px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-xs font-semibold text-[#2A060A] dark:text-white transition">
+                            Vaciar
+                        </button>
+                        <button type="button" onclick="sendOrderWhatsApp()" class="btn-gold font-bold text-sm px-6 py-3 rounded-xl shadow-goldBtn flex items-center gap-2">
+                            <span>Pedir por WhatsApp</span>
+                            <span>🛵</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ON TOP: ORNATE 3D PAGE-FLIP BOOK COVER -->
+            <div
+                id="bookCoverLeaf"
+                onclick="openBookCover()"
+                role="button"
+                tabindex="0"
+                aria-label="Abrir Carta de Bebidas"
+                class="book-cover-leaf absolute inset-0 z-30 cursor-pointer select-none flex flex-col items-center justify-center p-10 text-center"
+                style="background: radial-gradient(circle at center, #6E0A15 0%, #3B070C 62%, #2B0509 100%);"
+            >
+                <!-- Subtle Book Spine on Left Edge -->
+                <div class="absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-[#170204] via-[#2B0509] to-transparent border-r border-[#D4AF37]/30"></div>
+
+                <!-- Ornate Double Gold Frame -->
+                <div class="w-full h-full max-w-[600px] max-h-[720px] rounded-3xl border-2 border-[#D4AF37]/70 p-2.5 flex flex-col items-center justify-center shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
+                    <div class="w-full h-full rounded-2xl border border-[#D4AF37]/40 px-8 py-10 flex flex-col items-center justify-between relative">
+                        <span class="absolute top-3 left-4 text-[#F6D36B]/80 text-lg">✦</span>
+                        <span class="absolute top-3 right-4 text-[#F6D36B]/80 text-lg">✦</span>
+                        <span class="absolute bottom-3 left-4 text-[#F6D36B]/80 text-lg">✦</span>
+                        <span class="absolute bottom-3 right-4 text-[#F6D36B]/80 text-lg">✦</span>
+
+                        <div class="text-xs font-bold uppercase tracking-[0.28em] text-[#FFE082]/90">
+                            • RIMA Y RON •
+                        </div>
+
+                        <div class="flex flex-col items-center my-auto">
+                            <div class="w-32 h-32 xl:w-36 xl:h-36 rounded-full p-1.5 bg-gradient-to-tr from-[#9E7116] via-[#FFE082] to-[#D4AF37] shadow-[0_0_35px_rgba(212,175,55,0.45)] mb-6">
+                                <div class="w-full h-full rounded-full bg-[#120103] overflow-hidden flex items-center justify-center">
+                                    <img
+                                        src="logo.png"
+                                        alt="Rima y Ron Licorera 24 Horas"
+                                        class="w-full h-full object-cover"
+                                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <svg class="hidden w-full h-full p-4" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="60" cy="60" r="54" fill="#180205" stroke="#D4AF37" stroke-width="2.5"/>
+                                        <path d="M40 33L49 43L60 28L71 43L80 33L75 49H45L40 33Z" fill="#F6D36B"/>
+                                        <text x="60" y="75" text-anchor="middle" fill="#F6D36B" font-size="26" font-weight="800" font-family="Playfair Display, serif">RR</text>
+                                        <text x="60" y="95" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" letter-spacing="2" font-family="Poppins, sans-serif">24 HORAS</text>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="h-[1px] w-14 bg-gradient-to-r from-transparent to-[#F6D36B]"></span>
+                                <span class="text-[#F6D36B] text-sm">♛</span>
+                                <span class="h-[1px] w-14 bg-gradient-to-l from-transparent to-[#F6D36B]"></span>
+                            </div>
+
+                            <h2 class="font-festive text-4xl xl:text-5xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-[#FFF3C4] via-[#F6D36B] to-[#C89222] mb-2">
+                                Carta de Bebidas
+                            </h2>
+                            <p class="text-xs xl:text-sm font-semibold uppercase tracking-[0.24em] text-[#FFF3D6]/90">
+                                Felices Fiestas • Licorera 24 Horas
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col items-center gap-1.5">
+                            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/30 border border-[#D4AF37]/45 text-xs font-semibold text-[#FFE49E] animate-pulse">
+                                <span>📖</span>
+                                <span>Abriendo carta...</span>
+                            </span>
+                            <span class="text-[11px] text-white/60">Haz clic para abrir al instante</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. MOBILE & TABLET FULLSCREEN CATALOG MODAL                           -->
+    <!-- ===================================================================== -->
+    <div id="modal-catalogo" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-[#3B070C] w-full sm:max-w-[560px] h-[92vh] sm:h-[86vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl border-2 border-[#E8C5C8] dark:border-[#D4AF37]/45 modal-animate">
+            <div class="px-5 py-4 border-b border-[#D4AF37]/30 flex items-center justify-between bg-gradient-to-r from-[#2B0509] via-[#590811] to-[#2B0509] text-white shrink-0">
+                <div>
+                    <h2 class="text-lg font-extrabold text-[#FFE49E]">🎄 Catálogo Rima y Ron</h2>
+                    <p class="text-xs text-white/85">Envía tu pedido directo por WhatsApp 24H</p>
+                </div>
+                <button type="button" onclick="closeModal('modal-catalogo')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+
+            <div class="px-4 pt-3 pb-2 bg-[#FFF8F8] dark:bg-[#2B0509] border-b border-[#E8C5C8] dark:border-[#D4AF37]/25 shrink-0">
+                <input
+                    type="text"
+                    id="modalSearchInput"
+                    onkeyup="syncSearch('modal')"
+                    placeholder="Buscar whisky, ron, aguardiente, vino, cerveza, snacks..."
+                    class="w-full px-4 py-2 text-sm bg-white dark:bg-[#3B070C] text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-white/45 border border-[#E2B8BC] dark:border-[#D4AF37]/35 rounded-xl focus:outline-none focus:border-[#D4AF37] mb-2"
+                >
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="modalCategoryTabs">
+                    <button type="button" onclick="setCategory('Todos')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold btn-gold whitespace-nowrap">Todos</button>
+                    <button type="button" onclick="setCategory('Felices Fiestas')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">🎄 Felices Fiestas</button>
+                    <button type="button" onclick="setCategory('Whisky & Ron')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Whisky & Ron</button>
+                    <button type="button" onclick="setCategory('Aguardiente')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Aguardiente</button>
+                    <button type="button" onclick="setCategory('Vinos & Champagne')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Vinos & Champagne</button>
+                    <button type="button" onclick="setCategory('Cervezas')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Cervezas</button>
+                    <button type="button" onclick="setCategory('Snacks')" class="cat-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-[#590811] text-[#5C151D] dark:text-[#FFE49E] border border-[#E2B8BC] dark:border-[#D4AF37]/30 whitespace-nowrap transition">Snacks</button>
+                </div>
+            </div>
+
+            <div id="modalCatalogGrid" class="flex-1 overflow-y-auto p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white dark:bg-[#3B070C] content-start"></div>
+
+            <div class="p-4 border-t border-[#E8C5C8] dark:border-[#D4AF37]/30 bg-[#FFF8F8] dark:bg-[#2B0509] shrink-0">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium text-[#5C151D] dark:text-white/85">Total (<span id="modalCartCount" class="font-bold text-[#2A060A] dark:text-white">0</span> productos):</span>
+                    <span id="modalCartTotal" class="text-base font-extrabold text-[#8B0D1B] dark:text-[#FFE082]">$0</span>
+                </div>
+                <button type="button" onclick="sendOrderWhatsApp()" class="w-full btn-gold font-bold text-sm py-3 rounded-xl shadow-goldBtn flex items-center justify-center gap-2">
+                    <span>Enviar pedido por WhatsApp</span>
+                    <span>🛵</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: TIPOS DE SERVICIO Y HORARIOS                                   -->
+    <!-- ===================================================================== -->
+    <div id="modal-horarios" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#3B070C] w-full max-w-[440px] rounded-3xl p-6 shadow-2xl border-2 border-[#E8C5C8] dark:border-[#D4AF37]/45 modal-animate">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-extrabold text-[#2A060A] dark:text-[#FFE49E]">Tipos de servicio y horarios</h3>
+                <button type="button" onclick="closeModal('modal-horarios')" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 flex items-center justify-center text-[#2A060A] dark:text-white font-bold">✕</button>
+            </div>
+
+            <div class="bg-[#ECFDF5] dark:bg-[#0B3B24] border border-[#A7F3D0] dark:border-[#34D399]/40 rounded-2xl p-3.5 mb-4 flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-[#10B981] shrink-0 animate-pulse"></span>
+                <div>
+                    <p class="text-sm font-bold text-[#065F46] dark:text-white">Abierto • Atención 24 Horas</p>
+                    <p class="text-xs text-[#047857] dark:text-[#A7F3D0]">Domicilios activos en todo Ibagué</p>
+                </div>
+            </div>
+
+            <ul class="text-sm space-y-2 text-[#2A060A] dark:text-white/90 mb-5">
+                <li class="flex justify-between py-1.5 border-b border-[#E8C5C8] dark:border-[#D4AF37]/20">
+                    <span>Lunes a Domingo</span>
+                    <span class="font-bold text-[#8B0D1B] dark:text-[#FFE082]">Abierto 24 Horas</span>
+                </li>
+                <li class="flex justify-between py-1.5 border-b border-[#E8C5C8] dark:border-[#D4AF37]/20">
+                    <span>Pagos contra entrega</span>
+                    <span class="font-bold text-[#8B0D1B] dark:text-[#FFE082]">Efectivo / Nequi / Daviplata</span>
+                </li>
+                <li class="flex justify-between py-1.5">
+                    <span>WhatsApp Pedidos</span>
+                    <a href="https://wa.me/573105051410" target="_blank" rel="noopener noreferrer" class="font-bold text-[#8B0D1B] dark:text-[#FFE082] hover:underline">310 505 1410</a>
+                </li>
+            </ul>
+
+            <button type="button" onclick="closeModal('modal-horarios')" class="w-full btn-gold font-bold text-sm py-3 rounded-xl">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: REPORTAR ALGO                                                  -->
+    <!-- ===================================================================== -->
+    <div id="modal-reportar" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#3B070C] w-full max-w-[440px] rounded-3xl p-6 shadow-2xl border-2 border-[#E8C5C8] dark:border-[#D4AF37]/45 modal-animate">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-extrabold text-[#2A060A] dark:text-[#FFE49E]">Reportar algo</h3>
+                <button type="button" onclick="closeModal('modal-reportar')" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 flex items-center justify-center text-[#2A060A] dark:text-white font-bold">✕</button>
+            </div>
+            <p class="text-xs text-[#5C2328] dark:text-white/80 mb-4">Envíanos sugerencias, comentarios o reporta algún inconveniente con tu pedido.</p>
+
+            <form onsubmit="submitReport(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-[#2A060A] dark:text-[#FFE49E] mb-1">Motivo</label>
+                    <select id="reportType" class="w-full px-3.5 py-2 text-sm border border-[#E2B8BC] dark:border-[#D4AF37]/35 rounded-xl bg-white dark:bg-[#2B0509] text-[#2A060A] dark:text-white focus:outline-none focus:border-[#D4AF37]">
+                        <option value="Sugerencia de producto">Sugerencia de producto</option>
+                        <option value="Inconveniente con domicilio">Inconveniente con domicilio</option>
+                        <option value="Error en precios">Error en precios</option>
+                        <option value="Otro">Otro comentario</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-[#2A060A] dark:text-[#FFE49E] mb-1">Mensaje</label>
+                    <textarea id="reportText" rows="3" required placeholder="Escribe aquí los detalles..." class="w-full px-3.5 py-2 text-sm border border-[#E2B8BC] dark:border-[#D4AF37]/35 rounded-xl bg-white dark:bg-[#2B0509] text-[#2A060A] dark:text-white placeholder-gray-400 dark:placeholder-white/45 focus:outline-none focus:border-[#D4AF37]"></textarea>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeModal('modal-reportar')" class="w-1/3 bg-gray-100 dark:bg-white/10 text-[#2A060A] dark:text-white font-semibold text-sm py-2.5 rounded-xl">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="w-2/3 btn-gold font-bold text-sm py-2.5 rounded-xl">
+                        Enviar reporte
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] bg-[#2B0509] text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2 border border-[#D4AF37]/60">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">Listo</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT (NO DUPLICATED FUNCTIONS)                                  -->
+    <!-- ===================================================================== -->
+    <script>
+        // -------------------------------------------------------------------
+        // DATA: Drink Catalog
+        // -------------------------------------------------------------------
+        const PRODUCTS = [
+            { id: 1, name: "Combo Brindis Felices Fiestas", category: "Felices Fiestas", price: 115000, desc: "JP Chenet + Vino Tinto + Pasabocas", emoji: "🎄" },
+            { id: 2, name: "Combo Parranda Festiva", category: "Felices Fiestas", price: 82000, desc: "Tapa Roja 750ml + Sixpack Cerveza + Maní", emoji: "🎁" },
+            { id: 3, name: "Whisky Buchanan's Deluxe 12 Años", category: "Whisky & Ron", price: 145000, desc: "Escocés original - Botella 750ml", emoji: "🥃" },
+            { id: 4, name: "Whisky Old Parr 12 Años", category: "Whisky & Ron", price: 138000, desc: "Grand Old Parr - Botella 750ml", emoji: "🥃" },
+            { id: 5, name: "Ron Viejo de Caldas 3 Años", category: "Whisky & Ron", price: 48000, desc: "Tradicional - Botella 750ml", emoji: "🥃" },
+            { id: 6, name: "Aguardiente Tapa Roja 750ml", category: "Aguardiente", price: 38000, desc: "Tradicional del Tolima", emoji: "🍾" },
+            { id: 7, name: "Aguardiente Tapa Roja Special", category: "Aguardiente", price: 42000, desc: "Sin azúcar - Botella 750ml", emoji: "🍾" },
+            { id: 8, name: "Vino Gato Negro Cabernet", category: "Vinos & Champagne", price: 45000, desc: "Vino tinto chileno - 750ml", emoji: "🍷" },
+            { id: 9, name: "Champagne JP Chenet Ice Edition", category: "Vinos & Champagne", price: 68000, desc: "Espumoso semi-seco - 750ml", emoji: "🥂" },
+            { id: 10, name: "Sixpack Cerveza Corona Extra", category: "Cervezas", price: 24000, desc: "6 botellas 355ml bien frías", emoji: "🍺" },
+            { id: 11, name: "Sixpack Club Colombia Dorada", category: "Cervezas", price: 18000, desc: "6 latas 330ml bien frías", emoji: "🍺" },
+            { id: 12, name: "Marlboro Rojo x 20", category: "Snacks", price: 11000, desc: "Cajetilla clásica", emoji: "🚬" },
+            { id: 13, name: "Papas Margarita + Maní Salado", category: "Snacks", price: 9500, desc: "Combo pasabocas festivo", emoji: "🍫" }
+        ];
+
+        const WHATSAPP_NUMBER = "573105051410";
+        let cart = {};
+        let currentCategory = "Todos";
+        let currentSearchQuery = "";
+        let bookFlipTimer = null;
+
+        // -------------------------------------------------------------------
+        // PRELOADER & 3D BOOK COVER FLIP (2s AFTER PRELOADER FINISHES)
+        // -------------------------------------------------------------------
+        function openBookCover() {
+            const cover = document.getElementById("bookCoverLeaf");
+            const shadow = document.getElementById("bookInnerShadow");
+            if (cover) cover.classList.add("page-turned");
+            if (shadow) shadow.classList.add("revealed");
+            if (bookFlipTimer) {
+                clearTimeout(bookFlipTimer);
+                bookFlipTimer = null;
+            }
+        }
+
+        function closeBookCover() {
+            const cover = document.getElementById("bookCoverLeaf");
+            const shadow = document.getElementById("bookInnerShadow");
+            if (cover) cover.classList.remove("page-turned");
+            if (shadow) shadow.classList.remove("revealed");
+            if (bookFlipTimer) clearTimeout(bookFlipTimer);
+            bookFlipTimer = setTimeout(openBookCover, 2000);
+        }
+
+        function runPreloader() {
+            const preloader = document.getElementById("preloader");
+            if (!preloader) return;
+            setTimeout(() => {
+                preloader.style.opacity = "0";
+                preloader.style.visibility = "hidden";
+                setTimeout(() => {
+                    preloader.style.display = "none";
+                }, 700);
+                // Auto-flip cover 2 seconds after preloader completes
+                if (bookFlipTimer) clearTimeout(bookFlipTimer);
+                bookFlipTimer = setTimeout(openBookCover, 2000);
+            }, 1100);
+        }
+
+        // -------------------------------------------------------------------
+        // THEME TOGGLE (DEFAULT: CHRISTMAS RED DARK MODE)
+        // -------------------------------------------------------------------
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains("dark");
+            const icon = document.getElementById("themeIcon");
+            if (icon) icon.textContent = isDark ? "☀️" : "🎄";
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const goingLight = html.classList.contains("dark");
+            html.classList.toggle("dark");
+            try {
+                localStorage.setItem("rima_ron_theme", goingLight ? "light" : "dark");
+            } catch (e) {}
+            updateThemeIcon();
+            showToast(goingLight ? "Modo Claro activado" : "Modo Navidad Rojo activado", goingLight ? "☀️" : "🎄");
+        }
+
+        // -------------------------------------------------------------------
+        // PARALLAX SNOWFALL CANVAS (6-POINTED CRYSTALS + SOFT BLURRED FLAKES)
+        // -------------------------------------------------------------------
+        const snowCanvas = document.getElementById("snowCanvas");
+        const snowCtx = snowCanvas.getContext("2d");
+        let snowflakes = [];
+        let snowActive = true;
+        let snowRafId = null;
+
+        function resizeSnowCanvas() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+
+        function initSnowflakes() {
+            const count = window.innerWidth < 640 ? 55 : window.innerWidth < 1024 ? 85 : 120;
+            snowflakes = [];
+            for (let i = 0; i < count; i++) {
+                const roll = Math.random();
+                const layer = roll > 0.84 ? 2 : roll > 0.54 ? 1 : 0;
+                const radius = layer === 2 ? Math.random() * 4.5 + 4.2 : layer === 1 ? Math.random() * 3.4 + 3.0 : Math.random() * 1.8 + 1.0;
+                snowflakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    radius,
+                    layer,
+                    speedY: layer === 2 ? Math.random() * 1.2 + 0.9 : layer === 1 ? Math.random() * 0.85 + 0.6 : Math.random() * 0.5 + 0.25,
+                    windPhase: Math.random() * Math.PI * 2,
+                    windFreq: Math.random() * 0.018 + 0.008,
+                    windAmp: layer === 2 ? 0.85 : layer === 1 ? 0.5 : 0.28,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.025,
+                    opacity: layer === 2 ? Math.random() * 0.35 + 0.4 : layer === 1 ? Math.random() * 0.35 + 0.5 : Math.random() * 0.35 + 0.3
+                });
+            }
+        }
+
+        function drawCrystalFlake(x, y, r, angle, alpha) {
+            snowCtx.save();
+            snowCtx.translate(x, y);
+            snowCtx.rotate(angle);
+            snowCtx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+            snowCtx.lineWidth = Math.max(0.85, r * 0.14);
+            snowCtx.lineCap = "round";
+            for (let i = 0; i < 6; i++) {
+                snowCtx.rotate(Math.PI / 3);
+                snowCtx.beginPath();
+                snowCtx.moveTo(0, 0);
+                snowCtx.lineTo(0, -r);
+                snowCtx.stroke();
+                const bp = -r * 0.58;
+                const bl = r * 0.36;
+                snowCtx.beginPath();
+                snowCtx.moveTo(0, bp);
+                snowCtx.lineTo(-bl * 0.72, bp - bl * 0.62);
+                snowCtx.moveTo(0, bp);
+                snowCtx.lineTo(bl * 0.72, bp - bl * 0.62);
+                snowCtx.stroke();
+            }
+            snowCtx.restore();
+        }
+
+        function drawSoftFlake(x, y, r, alpha) {
+            const g = snowCtx.createRadialGradient(x, y, 0, x, y, r);
+            g.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+            g.addColorStop(0.55, `rgba(255, 248, 240, ${alpha * 0.5})`);
+            g.addColorStop(1, "rgba(255, 255, 255, 0)");
+            snowCtx.beginPath();
+            snowCtx.arc(x, y, r, 0, Math.PI * 2);
+            snowCtx.fillStyle = g;
+            snowCtx.fill();
+        }
+
+        function animateSnow() {
+            if (!snowActive) {
+                snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+                return;
+            }
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            for (let i = 0; i < snowflakes.length; i++) {
+                const f = snowflakes[i];
+                f.windPhase += f.windFreq;
+                f.angle += f.spin;
+                f.y += f.speedY;
+                f.x += Math.sin(f.windPhase) * f.windAmp;
+                if (f.y > snowCanvas.height + 12) { f.y = -12; f.x = Math.random() * snowCanvas.width; }
+                if (f.x > snowCanvas.width + 12) f.x = -12;
+                if (f.x < -12) f.x = snowCanvas.width + 12;
+
+                if (f.layer === 1) drawCrystalFlake(f.x, f.y, f.radius, f.angle, f.opacity);
+                else if (f.layer === 2) drawSoftFlake(f.x, f.y, f.radius, f.opacity);
+                else {
+                    snowCtx.beginPath();
+                    snowCtx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                    snowCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    snowCtx.fill();
+                }
+            }
+            snowRafId = requestAnimationFrame(animateSnow);
+        }
+
+        function toggleSnow() {
+            snowActive = !snowActive;
+            const btn = document.getElementById("snowToggleBtn");
+            if (snowActive) {
+                if (btn) btn.classList.remove("opacity-50");
+                animateSnow();
+                showToast("Nieve activada", "❄️");
+            } else {
+                if (btn) btn.classList.add("opacity-50");
+                if (snowRafId) cancelAnimationFrame(snowRafId);
+                snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+                showToast("Nieve pausada", "✨");
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // CATALOG RENDERING, FILTERS & WHATSAPP CART
+        // -------------------------------------------------------------------
+        function formatCOP(value) {
+            return "$" + value.toLocaleString("es-CO");
+        }
+
+        function syncSearch(source) {
+            const dInput = document.getElementById("desktopSearchInput");
+            const mInput = document.getElementById("modalSearchInput");
+            const val = source === "desktop" && dInput ? dInput.value : (mInput ? mInput.value : "");
+            currentSearchQuery = val.toLowerCase().trim();
+            if (dInput && dInput.value !== val) dInput.value = val;
+            if (mInput && mInput.value !== val) mInput.value = val;
+            renderCatalog();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            const inactive = ["bg-white", "dark:bg-[#590811]", "text-[#5C151D]", "dark:text-[#FFE49E]", "border", "border-[#E2B8BC]", "dark:border-[#D4AF37]/30"];
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                const label = btn.textContent.replace("🎄 ", "").trim();
+                if (label === cat) {
+                    btn.classList.remove(...inactive);
+                    btn.classList.add("btn-gold");
+                } else {
+                    btn.classList.remove("btn-gold");
+                    btn.classList.add(...inactive);
+                }
+            });
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = currentCategory === "Todos" || p.category === currentCategory;
+                const matchQ = p.name.toLowerCase().includes(currentSearchQuery) || p.desc.toLowerCase().includes(currentSearchQuery);
+                return matchCat && matchQ;
+            });
+
+            const html = filtered.length === 0
+                ? `<div class="col-span-full text-center py-10 text-gray-500 dark:text-white/60 text-sm">No encontramos productos con ese nombre.</div>`
+                : filtered.map(p => {
+                    const qty = cart[p.id] || 0;
+                    return `
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl border border-[#E8C5C8] dark:border-[#D4AF37]/30 hover:border-[#D4AF37] transition bg-[#FFF8F8] dark:bg-[#590811] shadow-xs">
+                            <div class="flex items-center gap-3 pr-2">
+                                <div class="w-11 h-11 rounded-xl bg-white dark:bg-[#2B0509] border border-[#E8C5C8] dark:border-[#D4AF37]/30 flex items-center justify-center text-xl shrink-0">
+                                    ${p.emoji}
+                                </div>
+                                <div>
+                                    <h4 class="text-xs sm:text-sm font-bold text-[#2A060A] dark:text-white leading-snug">${p.name}</h4>
+                                    <p class="text-[11px] text-[#5C2328] dark:text-white/75">${p.desc}</p>
+                                    <p class="text-xs sm:text-sm font-extrabold text-[#8B0D1B] dark:text-[#FFE082] mt-0.5">${formatCOP(p.price)}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${qty > 0 ? `
+                                    <button type="button" onclick="updateQty(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-black/10 dark:bg-white/15 font-bold text-[#2A060A] dark:text-white flex items-center justify-center">-</button>
+                                    <span class="text-xs font-bold w-4 text-center text-[#2A060A] dark:text-white">${qty}</span>
+                                ` : ''}
+                                <button type="button" onclick="updateQty(${p.id}, 1)" class="w-8 h-8 rounded-lg btn-gold font-bold flex items-center justify-center shadow-sm">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+            const dGrid = document.getElementById("desktopCatalogGrid");
+            const mGrid = document.getElementById("modalCatalogGrid");
+            if (dGrid) dGrid.innerHTML = html;
+            if (mGrid) mGrid.innerHTML = html;
+        }
+
+        function updateQty(id, delta) {
+            cart[id] = (cart[id] || 0) + delta;
+            if (cart[id] <= 0) delete cart[id];
+            renderCatalog();
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = {};
+            renderCatalog();
+            updateCartUI();
+            showToast("Pedido vaciado", "🗑️");
+        }
+
+        function updateCartUI() {
+            let count = 0;
+            let total = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = PRODUCTS.find(p => p.id === Number(id));
+                if (item) { count += qty; total += item.price * qty; }
+            }
+            const formatted = formatCOP(total);
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setTxt("desktopCartCount", count);
+            setTxt("desktopCartTotal", formatted);
+            setTxt("modalCartCount", count);
+            setTxt("modalCartTotal", formatted);
+
+            const clearBtn = document.getElementById("desktopClearBtn");
+            if (clearBtn) clearBtn.classList.toggle("hidden", count === 0);
+        }
+
+        function sendOrderWhatsApp() {
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola Rima y Ron, quiero hacer un pedido")}`, "_blank");
+                return;
+            }
+            let msg = "Hola *Rima y Ron Licorera 24 Horas* 🎄, quiero pedir:\n\n";
+            let total = 0;
+            entries.forEach(([id, qty]) => {
+                const item = PRODUCTS.find(p => p.id === Number(id));
+                if (item) {
+                    const sub = item.price * qty;
+                    total += sub;
+                    msg += `• ${qty}x ${item.name} (${formatCOP(sub)})\n`;
+                }
+            });
+            msg += `\n*Total estimado:* ${formatCOP(total)}\n📍 Dirección en Ibagué: `;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        // -------------------------------------------------------------------
+        // MODALS, ACTIONS & INITIALIZATION
+        // -------------------------------------------------------------------
+        function handleCatalogAction() {
+            if (window.innerWidth >= 1024) {
+                openBookCover();
+                const dSearch = document.getElementById("desktopSearchInput");
+                if (dSearch) dSearch.focus();
+            } else {
+                openModal("modal-catalogo");
+            }
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            if (id === "modal-catalogo") renderCatalog();
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function submitReport(e) {
+            e.preventDefault();
+            const txt = document.getElementById("reportText");
+            if (txt) txt.value = "";
+            closeModal("modal-reportar");
+            showToast("¡Gracias! Tu reporte fue enviado.", "✅");
+        }
+
+        function showToast(msg, icon = "✅") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            document.getElementById("toastIcon").textContent = icon;
+            toast.classList.remove("opacity-0");
+            setTimeout(() => toast.classList.add("opacity-0"), 3000);
+        }
+
+        function resetToHome(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.querySelectorAll("[id^='modal-']").forEach(m => {
+            m.addEventListener("click", (e) => {
+                if (e.target === m) closeModal(m.id);
+            });
+        });
+
+        window.addEventListener("resize", () => {
+            resizeSnowCanvas();
+            initSnowflakes();
+        });
+
+        window.addEventListener("load", () => {
+            updateThemeIcon();
+            resizeSnowCanvas();
+            initSnowflakes();
+            animateSnow();
+            renderCatalog();
+            updateCartUI();
+            runPreloader();
+        });
+    </script>
+</body>
+</html>
